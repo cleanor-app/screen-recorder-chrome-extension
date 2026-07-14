@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Screen Recorder</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <span class="brand">Cleanor</span>
+      <span class="sub">Screen Recorder</span>
+    </header>
+
+    <main class="body">
+      <button class="cap primary" id="toggle" type="button">
+        <span class="cap-title" id="toggle-title">Record</span>
+        <span class="cap-note" id="toggle-note">Chrome asks what to share: a screen, a window, or a tab.</span>
+      </button>
+
+      <div id="timer" class="timer" hidden><span class="dot"></span><span id="elapsed">0:00</span></div>
+
+      <label class="opt">
+        <input id="mic" type="checkbox" />
+        <span>Record my microphone</span>
+      </label>
+      <label class="opt">
+        <input id="sysaudio" type="checkbox" checked />
+        <span>Record the audio from the screen or tab</span>
+      </label>
+      <label class="opt">
+        <input id="subfolder" type="checkbox" checked />
+        <span>Save into a <code>Cleanor</code> folder</span>
+      </label>
+
+      <p class="privacy">
+        The recording is written straight to your disk. Nothing is uploaded, there is no account,
+        no watermark, and no time limit.
+      </p>
+    </main>
+
+    <footer class="foot">
+      <a id="site" href="#" target="_blank" rel="noopener">Compress or convert the video &rarr;</a>
+    </footer>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
