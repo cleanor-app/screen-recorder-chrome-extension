@@ -1,0 +1,6 @@
+Chrome Web Store
+================
+Name:   Screen Recorder: Record Screen, Tab & Window
+ID:     pmeefjdnmlocbojmhgioahddhmpaelan
+URL:    https://chromewebstore.google.com/detail/pmeefjdnmlocbojmhgioahddhmpaelan
+Status: Pending review (submitted 2026-07-15)

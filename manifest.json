@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Screen Recorder: Record Screen, Tab & Window",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Record your screen, a tab or a window with audio. Saved straight to your disk. No account, no upload, no watermark, no limit.",
   "icons": {
     "16": "icons/icon-16.png",

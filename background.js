@@ -88,18 +88,16 @@ async function ensureOffscreen() {
  * chooseDesktopMedia opens Chrome's OWN picker: the extension never sees a list of your windows,
  * it sees one id for the one thing you chose to share.
  *
- * It needs a TARGET TAB when called from a service worker, and it does not tell you so loudly:
- * omit it and the callback simply hands back a null id, with the reason buried in
- * chrome.runtime.lastError. Which is exactly how it silently did nothing for the first hour.
+ * Do NOT pass a target tab. That argument scopes the stream id to that tab's security origin,
+ * and the only thing that ever consumes the id here is the offscreen document, whose origin is
+ * chrome-extension://. The origins do not match, so getUserMedia rejects and recording dies at
+ * the first click. Since Chrome 116, omitting the argument scopes the id to the caller instead,
+ * which is exactly what a service worker handing off to an offscreen document needs.
  */
 async function pickSource() {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab) return null;
-
   return new Promise((resolve) => {
     const id = chrome.desktopCapture.chooseDesktopMedia(
       ['screen', 'window', 'tab', 'audio'],
-      tab,
       (streamId, options) => {
         if (!streamId) {
           if (chrome.runtime.lastError) console.warn('picker:', chrome.runtime.lastError.message);
